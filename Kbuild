@@ -215,19 +215,19 @@ ifeq ($(CONFIG_TOUCHSCREEN_GOODIX_BRL2), y)
 	LINUX_INC += -include $(TOUCH_ROOT)/goodix_berlin_driver2/goodix_ts_core.h
 	LINUX_INC += -include $(TOUCH_ROOT)/goodix_berlin_driver2/goodix_ts_replay_type.h
 
-	goodix_ts-y := \
-		 ./goodix_berlin_driver2/goodix_brl_fwupdate.o \
-		 ./goodix_berlin_driver2/goodix_brl_hw.o \
-		 ./goodix_berlin_driver2/goodix_brl_i2c.o \
-		 ./goodix_berlin_driver2/goodix_brl_spi.o \
-		 ./goodix_berlin_driver2/goodix_cfg_bin.o \
-		 ./goodix_berlin_driver2/goodix_ts_core.o \
-		 ./goodix_berlin_driver2/goodix_ts_dump.o \
-		 ./goodix_berlin_driver2/goodix_ts_gesture.o \
-		 ./goodix_berlin_driver2/goodix_ts_inspect.o \
-		 ./goodix_berlin_driver2/goodix_ts_replay.o \
-		 ./goodix_berlin_driver2/goodix_ts_tools.o \
-		 ./goodix_berlin_driver2/goodix_ts_utils.o
+	goodix_ts2-y := \
+		 goodix_berlin_driver2/goodix_brl_fwupdate.o \
+		 goodix_berlin_driver2/goodix_brl_hw.o \
+		 goodix_berlin_driver2/goodix_brl_i2c.o \
+		 goodix_berlin_driver2/goodix_brl_spi.o \
+		 goodix_berlin_driver2/goodix_cfg_bin.o \
+		 goodix_berlin_driver2/goodix_ts_core.o \
+		 goodix_berlin_driver2/goodix_ts_dump.o \
+		 goodix_berlin_driver2/goodix_ts_gesture.o \
+		 goodix_berlin_driver2/goodix_ts_inspect.o \
+		 goodix_berlin_driver2/goodix_ts_replay.o \
+		 goodix_berlin_driver2/goodix_ts_tools.o \
+		 goodix_berlin_driver2/goodix_ts_utils.o
 
 	obj-$(CONFIG_MSM_TOUCH) += goodix_ts2.o
 endif
@@ -402,5 +402,23 @@ ifneq ($(CONFIG_ARCH_PINEAPPLE), y)
 	endif
 
 endif # pineapple
+
+ifeq ($(CONFIG_TOUCHSCREEN_HYNITRON), y)
+	LINUX_INC += -include $(TOUCH_ROOT)/hyn_driver_release_qm/hyn_cfg.h
+	LINUX_INC += -include $(TOUCH_ROOT)/hyn_driver_release_qm/hyn_core.h
+
+	hynitron_touch-y := \
+		hyn_driver_release_qm/hyn_core.o \
+		hyn_driver_release_qm/hyn_lib/hyn_i2c.o \
+		hyn_driver_release_qm/hyn_lib/hyn_spi.o \
+		hyn_driver_release_qm/hyn_lib/hyn_ts_ext.o \
+		hyn_driver_release_qm/hyn_lib/hyn_fs_node.o \
+		hyn_driver_release_qm/hyn_lib/hyn_tool.o \
+		hyn_driver_release_qm/hyn_lib/hyn_gesture.o \
+		hyn_driver_release_qm/hyn_lib/hyn_prox.o \
+		hyn_driver_release_qm/hyn_chips/hyn_cst923xx.o
+
+	obj-$(CONFIG_MSM_TOUCH) += hynitron_touch.o
+endif
 
 CDEFINES += -DBUILD_TIMESTAMP=\"$(shell date -u +'%Y-%m-%dT%H:%M:%SZ')\"
